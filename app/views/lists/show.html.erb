@@ -1,0 +1,25 @@
+<h1><%= @list.name %></h1>
+
+<ul>
+  <% @list.bookmarks.each do |bookmark| %>
+    <li>
+      <strong><%= bookmark.movie.title %></strong>
+      - <%= bookmark.movie.overview %>
+      <br>
+      Comment: <%= bookmark.comment %>
+
+      <%= link_to "Delete",
+        bookmark_path(bookmark),
+        data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+    </li>
+  <% end %>
+</ul>
+
+<%= link_to "Adicionar filme", new_list_bookmark_path(@list) %>
+<br>
+<%= link_to "Voltar para listas", lists_path %>
+<br>
+<%= link_to "Delete list",
+    list_path(@list),
+    data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
+    class: "btn btn-danger" %>
